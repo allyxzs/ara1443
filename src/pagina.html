@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Matter Lab · ARA 1443</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#a5b4fc33,transparent),#070b14;color:#eef2ff}
+.wrap{max-width:1080px;margin:0 auto;padding:22px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,4.5vw,44px);margin:4px 0}.sub{color:#aab6d3;max-width:640px}
+.pill{display:inline-block;padding:5px 12px;border:1px solid #a5b4fc88;border-radius:999px;color:#a5b4fc;font-size:13px}
+.langs{display:flex;gap:6px}.langs button{background:#121a2e;color:#dbe4ff;border:1px solid #2a3757;border-radius:999px;padding:7px 14px;cursor:pointer}
+.langs button.on{background:#a5b4fc;color:#08111f;font-weight:700;border-color:#a5b4fc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+.card{background:rgba(18,26,46,.72);backdrop-filter:blur(10px);border:1px solid #26345a;border-radius:20px;padding:18px;box-shadow:0 18px 40px #0008}
+label{display:block;color:#aab6d3;font-size:13px;margin:12px 0 5px}
+input{width:100%;padding:11px;border-radius:12px;border:1px solid #2a3757;background:#0b1224;color:#fff;font-size:16px}
+button.act{margin-top:16px;width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#a5b4fc,#38bdf8);color:#06121f;font-weight:800;font-size:16px;cursor:pointer}
+.big{font-size:clamp(30px,5vw,52px);font-weight:800;color:#a5b4fc;line-height:1.05;overflow-wrap:anywhere}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.row{background:#0b1224;border:1px solid #22315a;border-radius:14px;padding:10px}.row b{display:block;font-size:19px;overflow-wrap:anywhere}.row span{color:#93a3c7;font-size:12px}
+.note{color:#fbbf24;font-size:13px}footer{color:#7d8db1;font-size:13px;margin:22px 0}
+input[type=range]{accent-color:#a5b4fc}
+</style></head><body><div class="wrap">
+<header><div><span class="pill">ARA 1443 · 127.0.0.1:14430</span>
+<h1 data-i="title"></h1><p class="sub" data-i="subtitle"></p></div>
+<nav class="langs" aria-label="Language">
+<button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></nav></header>
+<section class="card" style="margin-top:16px"><span class="pill" data-i="hero"></span>
+<div id="hero" style="margin-top:14px"><svg id="curve" viewBox="0 0 900 300" style="width:100%;height:auto;background:#0b1224;border-radius:14px"><polyline id="obs" fill="none" stroke="#a5b4fc" stroke-width="5"/><polyline id="bar" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="8 6"/><line x1="60" y1="260" x2="860" y2="260" stroke="#5a698c" stroke-width="2"/></svg></div></section>
+<div class="grid">
+<section class="card"><h2 data-i="inputs"></h2><label data-i="f1"></label><input data-f="v_flat_km_s" type="number" step="any" value="220"><label data-i="f2"></label><input data-f="radius_kpc" type="number" step="any" value="30"><label data-i="f3"></label><input data-f="baryon_peak_km_s" type="number" step="any" value="160">
+<button class="act" id="run" data-i="run"></button>
+<button class="act" id="demoBtn" data-i="demo" style="background:#1b2745;color:#dbe4ff"></button></section>
+<section class="card"><h2 data-i="results"></h2><div class="big" id="big">—</div>
+<div class="rows" id="rows"></div><p class="note" data-i="note"></p></section>
+</div><footer data-i="footer"></footer></div>
+<script>
+const I18N={"en": {"title": "Dark Matter Lab", "subtitle": "Galaxy rotation curves: where the visible matter stops explaining the spin.", "hero": "Rotation curve plot", "inputs": "Galaxy model", "f1": "Flat rotation speed (km/s)", "f2": "Radius to inspect (kpc)", "f3": "Peak baryon speed (km/s)", "run": "Analyse rotation", "demo": "Load demo galaxy", "results": "Halo evidence", "note": "Toy two-component model (baryons + halo): evidence intuition, not a fit to real survey data.", "footer": "ARA 1443 · local-first · your data never leaves this machine.", "error": "Invalid input — check the numbers.", "r_v_observed_km_s": "observed speed (km/s)", "r_v_baryon_km_s": "baryons alone (km/s)", "r_v_halo_km_s": "halo contribution (km/s)", "r_halo_fraction_pct": "halo share of v² (%)", "r_enclosed_mass_1e10_msun": "enclosed mass (10¹⁰ M☉)", "r_dark_to_baryon_ratio": "dark / baryon (v² ratio)"}, "pt": {"title": "Laboratório de Matéria Escura", "subtitle": "Curvas de rotação de galáxias: onde a matéria visível para de explicar o giro.", "hero": "Gráfico da curva de rotação", "inputs": "Modelo da galáxia", "f1": "Velocidade de rotação plana (km/s)", "f2": "Raio a inspecionar (kpc)", "f3": "Velocidade máxima dos bárions (km/s)", "run": "Analisar rotação", "demo": "Carregar galáxia de demonstração", "results": "Evidência do halo", "note": "Modelo didático de dois componentes (bárions + halo): intuição da evidência, não ajuste a dados reais.", "footer": "ARA 1443 · local e privado · seus dados não saem desta máquina.", "error": "Entrada inválida — confira os números.", "r_v_observed_km_s": "velocidade observada (km/s)", "r_v_baryon_km_s": "só bárions (km/s)", "r_v_halo_km_s": "contribuição do halo (km/s)", "r_halo_fraction_pct": "fração do halo em v² (%)", "r_enclosed_mass_1e10_msun": "massa encerrada (10¹⁰ M☉)", "r_dark_to_baryon_ratio": "escura / bárions (razão em v²)"}, "es": {"title": "Laboratorio de Materia Oscura", "subtitle": "Curvas de rotación galácticas: donde la materia visible deja de explicar el giro.", "hero": "Gráfico de la curva de rotación", "inputs": "Modelo de la galaxia", "f1": "Velocidad de rotación plana (km/s)", "f2": "Radio a inspeccionar (kpc)", "f3": "Velocidad máxima de bariones (km/s)", "run": "Analizar rotación", "demo": "Cargar galaxia de demostración", "results": "Evidencia del halo", "note": "Modelo didáctico de dos componentes (bariones + halo): intuición de la evidencia, no ajuste a datos reales.", "footer": "ARA 1443 · local y privado · tus datos no salen de esta máquina.", "error": "Entrada no válida: revisa los números.", "r_v_observed_km_s": "velocidad observada (km/s)", "r_v_baryon_km_s": "solo bariones (km/s)", "r_v_halo_km_s": "contribución del halo (km/s)", "r_halo_fraction_pct": "fracción del halo en v² (%)", "r_enclosed_mass_1e10_msun": "masa encerrada (10¹⁰ M☉)", "r_dark_to_baryon_ratio": "oscura / bariones (razón en v²)"}};
+let lang=localStorage.getItem('ara1443-lang')||'en'; if(!I18N[lang])lang='en';
+const $=s=>document.querySelector(s);
+function apply(){document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=I18N[lang][e.dataset.i]||e.dataset.i);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+ localStorage.setItem('ara1443-lang',lang);}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;apply();});
+function payload(){const o={};document.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=parseFloat(i.value));return o;}
+function show(d){const ks=Object.keys(d).filter(k=>typeof d[k]!=='object');$('#big').textContent=fmt(d[ks[0]]);
+ $('#rows').innerHTML=ks.map(k=>'<div class="row"><b>'+fmt(d[k])+'</b><span>'+(I18N[lang]['r_'+k]||k)+'</span></div>').join('');hero(d);}
+function fmt(v){return typeof v==='number'?Number(v.toPrecision(6)).toLocaleString(lang==='en'?'en-US':lang==='pt'?'pt-BR':'es-ES'):String(v);}
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json();}
+$('#run').onclick=async()=>{try{show(await post('/api/analyze',payload()))}catch(e){$('#big').textContent=I18N[lang].error}};
+$('#demoBtn').onclick=async()=>{try{show(await (await fetch('/api/demo')).json())}catch(e){$('#big').textContent=I18N[lang].error}};
+function hero(d){const vf=parseFloat(document.querySelector('[data-f=v_flat_km_s]').value)||220,bp=parseFloat(document.querySelector('[data-f=baryon_peak_km_s]').value)||160;let o=[],b=[];for(let i=0;i<=60;i++){const r=i/60*40,x=60+r/40*800;const vo=vf*(1-Math.exp(-r/4));const xx=r/5,vb=bp*Math.sqrt(2*xx/(1+xx*xx));o.push(x+','+(260-vo/260*220));b.push(x+','+(260-vb/260*220));}document.querySelector('#obs').setAttribute('points',o.join(' '));document.querySelector('#bar').setAttribute('points',b.join(' '));}
+apply();fetch('/api/demo').then(r=>r.json()).then(show).catch(()=>{});
+</script></body></html>
