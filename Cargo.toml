@@ -1,0 +1,8 @@
+[package]
+name = "ara1443"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 1443 Dark Matter Lab — galaxy rotation curves and dark matter evidence lab"
+license = "MIT"
+
+[dependencies]
